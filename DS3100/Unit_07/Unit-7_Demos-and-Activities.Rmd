@@ -1,0 +1,217 @@
+---
+title: "Unit 7 | Cross-validation"
+author: "FIRSTNAME LASTNAME"
+date: "`r format(Sys.time(), 'Compiled %X on %A, %B %d, %Y')`"
+output: pdf_document
+---
+
+# Load packages
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load packages
+library(tidyverse); library(ggplot2); library(GGally) # general purpose
+library(EGAnet); library(psych); library(caret); library(glmnet) # analysis
+```
+
+# Motivating Dataset 1: Rate My Professor
+
+Research question: Can we predict a professor's star rating based on their teaching quality? 
+
+Load the data
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Load in RMP data
+rmp <- read.csv("../data/ratemyprofessor_sample.csv")
+```
+
+Take a look at the structure
+
+```{r, echo = TRUE, eval = FALSE, comment = NA, warning = FALSE, message = FALSE}
+# Look at the structure
+str(rmp)
+```
+
+It looks like there are some repeats in professor names. Let's dig into that further
+
+```{r, echo = TRUE, eval = FALSE, comment = NA, warning = FALSE, message = FALSE}
+# Count repeats 
+rmp %>% summarize(unique_values = n_distinct(professor_name))
+
+# How many rows?
+nrow(rmp)
+```
+
+There are different strategies for handling this issue. The issue arises because there is course information for multiple courses for a given professor. A simple approach is to take the first observation that appears with the professor. Another strategy could be to use a `group_by` and `summarize` to derive a mean, median, or mode of their ratings.
+
+Let's proceed with the simpler option:
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Obtain first observation of each professor
+rmp_unique <- rmp[!duplicated(rmp$professor_name),]
+```
+
+We can check against the distinct value we saw before:
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+nrow(rmp_unique) == (rmp %>% summarize(unique_values = n_distinct(professor_name)))
+```
+
+So, we have a unique set of professors. Now, we're ready to do some data visualization to see correlations between variables of interest.
+
+First, let's subset and get some correlations
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Subset with rating data
+rmp_subset <- rmp_unique[,c(7, 9, 31:50)]
+
+# Obtain (appropriate) correlations
+rmp_corrs <- auto.correlate(rmp_subset)
+```
+
+Rather than printing out these correlations or using `ggpairs`, which would result in a massive plot, let's create a heatmap
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Initialize heatmap
+rmp_heatmap <- EGAnet:::ggheatmap(rmp_corrs, type = "full")
+# The triple colon accesses an "internal" function in the
+# {EGAnet} package. Such functions are not visible to users
+# and often are only known by the package developers.
+# This function is useful for quickly setting up a data
+# frame that can be used to create a {ggplot2} style heatmap
+
+# Basic heatmap
+rmp_heatmap
+
+# Let's spice it up
+rmp_heatmap +
+  scale_fill_gradient2(
+    low = "firebrick3", mid = "white", high = "royalblue3", 
+    midpoint = 0, limit = c(-1, 1)
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(x = NULL, y = NULL, fill = "Correlation")
+```
+
+What variables do you expect to be *significant* predictors of `star_rating`?
+
+Let's find out...
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Standard summary
+summary(rmp_lm <- lm(star_rating ~ ., data = rmp_subset))
+
+# RMSE
+sqrt(mean(rmp_lm$residuals^2))
+```
+
+One thing that we know happens with OLS regression is that our model minimizes the (squared) error between our prediction and the actual values. In theory, this minimization is ideal: The data you have are the best guess of the population parameters. In practice, this minimization can lead to overfitting -- our model fits the data we have very well but when applied to new or unseen data it fits poorly.
+
+## Data Splitting
+
+Let's take a look with a data splitting example...
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Set a seed
+set.seed(222)
+
+# Create your training split
+training <- sample(1:nrow(rmp_subset), round(nrow(rmp_subset) * 0.80))
+
+# Get your split data
+rmp_train <- rmp_subset[training,]
+rmp_test <- rmp_subset[-training,]
+```
+
+Awesome. Now, let's take a quick look at a boxplot to see how distributed our points are.
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Set up a new variable in the subset data
+rmp_subset$split <- "test"
+rmp_subset$split[training] <- "train"
+rmp_subset$split <- factor(rmp_subset$split, levels = c("train", "test"))
+
+# Make a scatterplot
+ggplot(
+  data = rmp_subset, aes(y = star_rating, fill = split)
+) +
+  geom_boxplot() + theme_minimal() +
+  labs(y = "Average Star Rating") +
+  scale_fill_manual(values = c('#B582A4', '#BAC8E6')) +
+  theme(axis.text.x = element_blank(), legend.position = "none")
+```
+
+Looks good. Let's fit our model. \{caret\} style.
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Fit linear model using {caret}
+summary(rmp_train_lm <- train(star_rating ~ ., data = rmp_train, method = "lm"))
+
+# Obtain RMSE
+sqrt(mean(residuals(rmp_train_lm)^2))
+```
+
+<!---
+
+Here's our output from before
+
+Residual standard error: 0.7188 on 1390 degrees of freedom
+Multiple R-squared:  0.3334,	Adjusted R-squared:  0.3229 
+F-statistic:  31.6 on 22 and 1390 DF,  p-value: < 0.00000000000000022
+
+RMSE: 0.7129275
+
+--->
+
+How does our model seem to compare to the full dataset? What do you expect to happen in the testing data?
+
+Let's quickly refit with only significant predictors
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Fit linear model using {caret}
+summary(
+  rmp_train_lm <- train(
+    star_rating ~ diff_index + gives_good_feedback + respected +
+      amazing_lectures + lots_of_homework + lecture_heavy, 
+    data = rmp_subset, method = "lm"
+  )
+)
+
+# Obtain RMSE
+sqrt(mean(residuals(rmp_train_lm)^2))
+```
+
+## Cross-validation
+
+A single data split can sometimes be biased -- what if you got a lucky good split or unlucky bad split? We can overcome these issues by testing each split and aggregating.
+
+The \{caret\} package provides a convenient way to set up and control this process:
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Set seed
+set.seed(1)
+
+# Set up training control
+control <- trainControl(
+  method = "cv", # cross-validation
+  number = 5 # equivalent to our 80/20 split above
+)
+
+# Now, let's run {caret} with our training
+summary(
+  rmp_cv <- train(
+    star_rating ~ diff_index + gives_good_feedback + respected +
+      amazing_lectures + lots_of_homework + lecture_heavy, 
+    data = rmp_subset, method = "lm",
+    # everything above is the same as before
+    trControl = control
+    # now, we add our training parameters
+  )
+)
+```
+
+Print out summary
+
+```{r, echo = TRUE, eval = TRUE, comment = NA, warning = FALSE, message = FALSE}
+# Print out summary
+rmp_cv$resample
+```
