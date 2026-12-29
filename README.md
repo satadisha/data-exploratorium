@@ -1,2 +1,2 @@
 # data-exploratorium
-ML and Data Science related lectures, labs and demos
+CS lectures -- with a focus on ML and Data Science, with labs and demos

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 370" width="100%" role="img" font-family="Chalkboard SE, Comic Sans MS, sans-serif"><title>Programming recipes</title><desc>A cookbook titled Programming Recipes, with a steaming pot on the cover, next to a measuring cup and a spoon.</desc>
+<rect x="1.500" y="1.500" width="367" height="367" rx="14" fill="#e8f0f9" stroke="#1f4e79" stroke-width="2.500"/>
+<g stroke="#1b1b1b" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+<path d="M66 98L58 66L92 58L99 94Z" fill="#e0a63a"/><path d="M124 90L122 68L150 65L154 86Z" fill="#c9b3dc"/><path d="M150 87L148 60L176 57L181 83Z" fill="#a33a24"/>
+<path d="M22 98Q14 100 16 112L40 340Q42 352 54 350L236 328Q243 326 240 318L246 288L40 304Z" fill="#fdf3dc"/>
+<path d="M22 98Q14 100 16 112L38 330Q40 350 54 350L40 304Z" fill="#163a5b"/>
+<path d="M46 316L242 299M48 325L240 308M50 334L240 317M52 342L238 324" fill="none" stroke-width="2"/>
+<path d="M22 98L212 74Q220 73 221 81L246 284Q247 290 240 291L42 311Q36 311 35 305L16 108Q15 99 22 98Z" fill="#1f4e79"/>
+<path d="M31 98L50 309" fill="none" stroke="#163a5b" stroke-width="3"/>
+</g>
+<g transform="rotate(-7 128 130)" text-anchor="middle" fill="#fdf3dc" font-weight="bold"><text x="128" y="128" style="font-size:22px">PROGRAMMING</text><text x="130" y="156" style="font-size:22px">RECIPES</text></g>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M134 218Q146 205 134 195Q118 182 136 168" fill="none" stroke="#fdf3dc" stroke-width="4"/>
+<path d="M99 243L66 247Q60 249 61 254Q63 258 68 257L100 253Z" fill="#8a5a12" stroke="#1b1b1b" stroke-width="3"/>
+<path d="M97 230L103 268Q105 276 114 276L164 270Q172 268 172 260L170 222Z" fill="#e0a63a" stroke="#1b1b1b" stroke-width="3.500"/>
+<ellipse cx="133" cy="226" rx="37" ry="9" transform="rotate(-6 133 226)" fill="#f0c56a" stroke="#1b1b1b" stroke-width="3.500"/>
+</g>
+<g stroke="#1b1b1b" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+<path d="M330 84L346 80Q354 79 353 88L347 120Q345 130 336 130L322 131" fill="none" stroke-width="15"/><path d="M330 84L346 80Q354 79 353 88L347 120Q345 130 336 130L322 131" fill="none" stroke="#fff" stroke-width="8"/>
+<path d="M226 40L244 58L240 148Q242 162 278 164Q314 164 318 152L336 62Q342 34 300 24Q258 18 244 38Z" fill="#fff"/>
+<path d="M242.500 100Q288 112 328 102L318 152Q314 164 278 164Q242 162 240 148Z" fill="#c9b3dc" stroke-width="2.500"/>
+<path d="M226 40L244 58Q262 72 298 72Q332 70 336 56Q340 32 300 24Q258 18 244 38Z" fill="#f7fafd"/>
+<path d="M272 86H286M271 99H280M270 112H284M269 125H278M268 138H282" fill="none" stroke-width="3"/>
+<path d="M300 222L232 340Q228 350 236 353Q243 355 248 347L314 230Z" fill="#c98d3f"/>
+<ellipse cx="322" cy="196" rx="25" ry="35" transform="rotate(28 322 196)" fill="#e0a63a"/>
+<path d="M312 180Q320 168 331 170" fill="none" stroke="#fdf3dc" stroke-width="4"/>
+</g></svg>

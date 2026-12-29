@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Shuffler | CS/DS 1100</title>
+<style>
+:root{--ink:#1b1b1b;--mut:#4f5a67;--line:#c9d3de;--bg:#eef4fa;--card:#fff;--acc:#1f4e79;--accs:#fdf3dc;--gold:#e0a63a;--plum:#6b3a86;--plums:#f3eaf8;--ok:#1a6b66;--oks:#e3f4f2;--bad:#a33a24;--bads:#fcebe6}
+header{background:var(--acc);border-bottom:6px solid var(--gold);color:#fff}
+header div{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+header small{color:#f2c76d;font-weight:600}
+header p{margin:2px 0 0;color:#dbe7f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px}
+h1{font-size:1.5rem;margin:0}
+h2{font-size:1.1rem;margin:0 0 8px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid #f0a92e;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--acc);border-radius:8px;padding:16px}
+section.plan{border-top-color:var(--plum)}section.plan h2{color:var(--plum)}section h2{color:var(--acc)}
+ol{list-style:none;margin:0;padding:0}
+#steps li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:8px;background:#fff;cursor:grab}
+#steps li.now{background:var(--accs);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+#steps li.drag{opacity:.4}
+#steps .n{width:1.7em;height:1.7em;display:grid;place-items:center;background:var(--plums);color:var(--plum);border-radius:5px;font-weight:700;flex:none}
+#steps .t{flex:1}
+#steps.code .t{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+#steps button{padding:3px 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input[type=text]{border:1px solid var(--line);border-radius:6px;padding:7px 10px;width:12em}
+select{border:1px solid var(--line);border-radius:6px;padding:7px;background:#fff}
+#cards{display:flex;flex-wrap:wrap;gap:8px;min-height:74px;margin:0 0 12px;align-items:center}
+.c{width:52px;height:72px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;font-size:1.4rem;font-weight:600;background:#fff}
+.c.wait{opacity:.4}
+.c.now{border:4px solid var(--gold)}
+#mem{display:inline-block;min-width:3em;padding:4px 12px;border:2px solid var(--gold);background:var(--accs);border-radius:6px;font-weight:600;text-align:center}
+#log{margin:10px 0 0;padding-left:1.6em;list-style:decimal;max-height:230px;overflow:auto}
+.msg{margin-top:12px;padding:10px 12px;border-radius:6px;display:none}
+.msg.ok{display:block;background:var(--oks);color:var(--ok)}
+.msg.bad{display:block;background:var(--bads);color:var(--bad)}
+#warn{background:var(--accs);border:1px solid var(--gold);border-left:8px solid var(--gold);border-radius:6px;padding:10px 14px;margin:0 0 14px}
+h3{font-size:1rem;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h3 b{width:1.6em;height:1.6em;display:grid;place-items:center;background:var(--acc);color:#fff;border-radius:5px;flex:none}
+h3 i{font-style:normal;font-weight:400;color:var(--mut)}
+.part{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+button.val{background:var(--plum);border-color:var(--plum);color:#fff}
+pre{background:#f0f3f6;border-radius:6px;padding:10px;margin:0 0 10px;font:.9em/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:1.6em}
+footer{margin-top:20px;font-size:.8rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div><div style="display:block;padding:0;margin:0"><small>CS/DS 1100: Applied Programming and Problem Solving with Python | Plan it. Code it. Break it.</small><h1>Line Shuffler</h1><p>Put the steps in order, validate your plan, then test it on different cards.</p></div><svg width="72" viewBox="0 0 96 60" aria-hidden="true"><rect x="0" y="0" width="60" height="14" rx="4" fill="#e0a63a"/><rect x="18" y="23" width="60" height="14" rx="4" fill="#ffffff"/><rect x="36" y="46" width="60" height="14" rx="4" fill="#7fb2df"/></svg></div></header>
+<main>
+<nav id="tabs" aria-label="Puzzles"></nav>
+<p id="goal"></p>
+<div id="warn" role="note" hidden></div>
+<div class="cols">
+ <section class="plan" aria-labelledby="h-steps">
+  <h2 id="h-steps">Your plan</h2>
+  <p class="mut">Drag a step, or use its arrow buttons.</p>
+  <ol id="steps"></ol>
+  <div class="row" style="margin:12px 0 0"><button class="val" id="val">Validate my plan</button><button id="mix">Shuffle again</button></div>
+  <div id="vres" class="msg" role="status"></div>
+ </section>
+ <section aria-labelledby="h-run">
+  <h2 id="h-run">Test your plan</h2>
+  <div id="cardui">
+   <h3><b>1</b>Choose the cards</h3>
+   <div id="cards"></div>
+   <div class="row"><label for="own">Generate your own card deck: Place the numbers separated by commas</label><input type="text" id="own" autocomplete="off"></div>
+   <div class="row"><button id="rand">Random 5 cards</button><button id="reset">Back to 4, 9, 2, 9, 7</button></div>
+   <div class="part"><h3><b>2</b>Make a prediction <i>(optional)</i></h3>
+   <p><label for="pred">When your plan runs on these cards, what number will it say at the end?</label></p>
+   <div class="row"><select id="pred"></select></div></div>
+   <div class="part"><h3><b>3</b>Run your plan</h3>
+   <p class="mut">The computer follows your steps exactly as written, in your order.</p>
+   <div class="row"><button class="pri" id="next">Run one step</button><button class="pri" id="all">Run all steps</button><button id="again" disabled>Start over</button></div>
+   <p>Remembered number: <span id="mem">nothing</span></p>
+   <ol id="log" aria-live="polite" aria-label="What your plan did"></ol></div>
+  </div>
+  <div id="codeui" hidden>
+   <p>The output should be:</p><pre id="want"></pre>
+   <div class="row"><button class="pri" id="runcode">Run the program</button></div>
+   <p>Your program printed:</p><pre id="got" aria-live="polite"></pre>
+  </div>
+  <div id="res" class="msg" role="status"></div>
+ </section>
+</div>
+<footer>Puzzles written for CS/DS 1100 are adapted from "Parson's Programming Puzzles" (ACE 2006, CRPIT vol. 52) by Dale Parsons and Patricia Haden.</footer>
+</main>
+<script>
+// Each step edits the state s and returns the text for the log. s.jump names the step to go to next.
+const LOOK=s=>{if(!s.pile.length)throw"There is no first card to look at.";s.mem=s.pile[0];s.p=Math.max(s.p,1);s.cur=0;return`Looked at the first card. Remember ${s.mem}.`};
+const TURN=s=>{if(s.p>=s.pile.length)throw"There is no next card to turn over.";s.cur=s.p++;return`Turned over ${s.pile[s.cur]}.`};
+const COMP=s=>{if(s.cur===null)throw"No card has been turned over yet, so there is nothing to compare.";if(s.mem===null)throw"Nothing is remembered yet, so there is nothing to compare with.";const c=s.pile[s.cur];if(c>s.mem){const o=s.mem;s.mem=c;return`${c} is higher than ${o}. Remember ${c}.`}return`${c} is not higher than ${s.mem}. Keep ${s.mem}.`};
+const SAY=s=>{if(s.mem===null)throw"Nothing is remembered yet, so there is nothing to say.";s.said.push(s.mem);return`Said "${s.mem}".`};
+const PUZ=[
+ {name:"1. Highest card",kind:"cards",min:2,warn:"<b>Warning</b>: This algorithm has fail cases.<br> Even in the correct order, these steps don't work for every pile. Test different piles to find one that fails.",goal:"You see one card at a time and can remember only one number. Say the highest number in the pile.",
+  steps:[
+   {id:"look",t:"Look at the first card and remember its number",f:LOOK},
+   {id:"turn",t:"Turn over the next card",f:TURN},
+   {id:"comp",t:"If this card is higher than the number you remember, remember this card instead",f:COMP},
+   {id:"loop",t:"If cards are left, go back to \u201cTurn over the next card\u201d",f:s=>{if(s.p<s.pile.length){s.jump="turn";return"Cards are left. Go back."}return"No cards are left. Carry on."}},
+   {id:"say",t:"Say the number you remember",f:SAY}]},
+ {name:"2. Highest card, any pile size",kind:"cards",min:1,warn:"<b>Warning</b>: This algorithm doesn't work for an empty pile.<br> With no cards, there is no first card to look at, so the plan gets stuck. The problem never says what the answer should be.",goal:"The first plan gets stuck on a pile with one card. This version checks before turning. Can you order it so one card works too?",
+  steps:[
+   {id:"look",t:"Look at the first card and remember its number",f:LOOK},
+   {id:"check",t:"If no cards are left, skip to \u201cSay the number you remember\u201d",f:s=>{if(s.p>=s.pile.length){s.jump="say";return"No cards are left. Skip to the end."}return"Cards are left. Carry on."}},
+   {id:"turn",t:"Turn over the next card",f:TURN},
+   {id:"comp",t:"If this card is higher than the number you remember, remember this card instead",f:COMP},
+   {id:"loop",t:"Go back to \u201cIf no cards are left\u2026\u201d",f:s=>{s.jump="check";return"Go back to the check."}},
+   {id:"say",t:"Say the number you remember",f:SAY}]},
+ {name:"3. First program",kind:"code",goal:"Python runs lines from top to bottom, exactly as written. Order the lines so the output matches.",
+  steps:["OPEN MIC NIGHT","Doors open: 7:00 pm","First act: 7:30 pm","Last song: 10:00 pm"].map((x,i)=>({id:"l"+i,t:`print("${x}")`,out:x}))}
+];
+const FIRST=[4,9,2,9,7];
+const $=i=>document.getElementById(i);
+let P=PUZ[0],order=[],run=null;
+function shuffle(a){const r=a.slice();do{for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}}while(r.every((x,i)=>x===a[i]));return r}
+function clearRun(){run=null;$("next").disabled=$("all").disabled=false;$("again").disabled=true;$("log").innerHTML="";$("mem").textContent="nothing";$("got").textContent="";say("res");mark(null);drawCards()}
+function mark(id){[...$("steps").children].forEach(li=>li.classList.toggle("now",li.dataset.id===id))}
+function drawSteps(focus){
+ const ol=$("steps");ol.innerHTML="";ol.className=P.kind;
+ order.forEach((st,i)=>{
+  const li=document.createElement("li");li.dataset.id=st.id;li.draggable=true;
+  const n=document.createElement("span");n.className="n";n.textContent=i+1;
+  const t=document.createElement("span");t.className="t";t.textContent=st.t;li.append(n,t);
+  [["\u25B2",-1,"up"],["\u25BC",1,"down"]].forEach(([ch,d,w])=>{const b=document.createElement("button");b.textContent=ch;b.setAttribute("aria-label",`Move step ${i+1} ${w}`);b.disabled=i+d<0||i+d>=order.length;b.dataset.k=st.id+w;b.onclick=()=>move(i,i+d,st.id+w);li.append(b)});
+  li.ondragstart=e=>{e.dataTransfer.setData("text/plain",i);e.dataTransfer.effectAllowed="move";li.classList.add("drag")};
+  li.ondragend=()=>li.classList.remove("drag");
+  li.ondragover=e=>e.preventDefault();
+  li.ondrop=e=>{e.preventDefault();const from=+e.dataTransfer.getData("text/plain");if(from!==i)move(from,i)};
+  ol.append(li)});
+ if(focus){const b=ol.querySelector(`[data-k="${focus}"]`);if(b)(b.disabled?b.parentNode.querySelector("button:not(:disabled)"):b).focus()}
+}
+function move(a,b,f){const[x]=order.splice(a,1);order.splice(b,0,x);say("vres");clearRun();drawSteps(f)}
+function pile(){const raw=$("own").value.trim();if(!raw)return[];const a=raw.split(",").map(x=>x.trim());return a.length>10||a.some(x=>x===""||!isFinite(x))?null:a.map(Number)}
+function setPile(a){$("own").value=a.join(", ");newPile()}
+function newPile(){const pl=pile(),sel=$("pred");sel.innerHTML="";sel.add(new Option("No prediction",""));[...new Set(pl||[])].sort((a,b)=>a-b).forEach(v=>sel.add(new Option(v,v)));sel.add(new Option("It will get stuck","stuck"));clearRun()}
+function drawCards(){
+ if(P.kind!=="cards")return;const pl=run?run.s.pile:pile(),box=$("cards");box.innerHTML="";
+ if(!pl){box.textContent="Type up to 10 numbers, separated by commas.";return}if(!pl.length){box.textContent="(no cards)";return}
+ pl.forEach((v,i)=>{const d=document.createElement("div");d.className="c"+(run&&i>=run.s.p?" wait":"")+(run&&run.s.cur===i?" now":"");d.textContent=v;box.append(d)})}
+function say(id,ok,msg){$(id).className="msg"+(msg?ok?" ok":" bad":"");$(id).textContent=msg||""}
+// One plan, one pile. advance() carries out a single step; done is set when the plan ends.
+function newRun(pl){return{s:{pile:pl.slice(),p:0,cur:null,mem:null,said:[],jump:null},i:0,n:0,done:false,err:null}}
+function advance(r){
+ const{s}=r;let msg;
+ try{msg=order[r.i].f(s)}catch(e){if(typeof e!=="string")throw e;r.done=true;r.err=e;return e}
+ r.n++;if(s.jump){r.i=order.findIndex(x=>x.id===s.jump);s.jump=null}else r.i++;
+ if(r.n>200){r.done=true;r.err="These steps go around forever."}else if(r.i>=order.length)r.done=true;
+ return msg}
+function works(pl){const r=newRun(pl);while(!r.done)advance(r);return!r.err&&r.s.said.length===1&&r.s.said[0]===Math.max(...pl)}
+// A plan is correct if it gives the right answer on every small pile, so any order that works is accepted.
+function correct(){
+ if(P.kind==="code")return order.every((x,i)=>x.out===P.steps[i].out);
+ for(let n=P.min;n<=4;n++)for(let k=0;k<3**n;k++){const pl=[];for(let j=0,q=k;j<n;j++,q=Math.floor(q/3))pl.push(q%3+1);if(!works(pl))return false}
+ return true}
+function validate(){
+ if(correct())return say("vres",true,P.kind==="code"?"Correct. These lines print the output in the right order.":P.min===2?"Correct. This order finds the highest card in any pile of two or more cards. What happens if the pile has only one card?":"Correct. This order finds the highest card in any pile with at least one card.");
+ if(P.kind==="code")return say("vres",false,"Not correct yet. Run the program and compare its output with the output you want.");
+ const pl=pile();say("vres",false,pl&&pl.length&&works(pl)?"Not correct yet. This order gives the right answer for the cards you chose, but not for every pile. Try other cards to find out why.":"Not correct yet. Run your plan one step at a time and watch where it goes wrong.")}
+function step(){
+ if(!run){const pl=pile();if(!pl){say("res",false,"Type up to 10 numbers, separated by commas.");return false}run=newRun(pl);$("again").disabled=false}
+ mark(order[run.i].id);const li=document.createElement("li");li.textContent=advance(run);$("log").append(li);$("log").scrollTop=1e6;
+ $("mem").textContent=run.s.mem===null?"nothing":run.s.mem;drawCards();
+ if(run.done)finish();return!run.done}
+function finish(){
+ $("next").disabled=$("all").disabled=true;const{s,err}=run,pr=$("pred").value,said=s.said.length?s.said[s.said.length-1]:null;
+ const best=s.pile.length?Math.max(...s.pile):null;let m,ok=false;
+ if(!s.pile.length)m=`Your plan got stuck: ${err||"nothing was said."} What should the answer be for an empty pile? The problem never told us, so we have to decide.`;
+ else if(err)m=`Your plan got stuck: ${err}`;
+ else if(said===null)m="Your plan finished without saying a number.";
+ else if(s.said.length>1)m=`Your plan spoke ${s.said.length} times. It should speak once and give one answer.`;
+ else if(said!==best)m=`Your plan said ${said}, but the highest card is ${best}.`;
+ else{ok=true;m=`Your plan said ${said}, which is right for these cards. Will it work for every pile? Try other cards.`}
+ if(pr)m+=pr===(err||said===null?"stuck":String(said))?" You predicted this.":pr==="stuck"?" You predicted it would get stuck.":` You predicted ${pr}.`;
+ say("res",ok,m)}
+function runCode(){const got=order.map(x=>x.out).join("\n"),want=P.steps.map(x=>x.out).join("\n");$("got").textContent=got;
+ say("res",got===want,got===want?"The output matches.":"Not a match yet. Python did not complain: it printed your lines in the order you gave.")}
+function load(p){P=p;order=shuffle(p.steps);$("goal").textContent=p.goal;$("warn").innerHTML=p.warn||"";$("warn").hidden=!p.warn;$("cardui").hidden=p.kind!=="cards";$("codeui").hidden=p.kind!=="code";
+ [...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",PUZ[i]===p));if(p.kind==="code")$("want").textContent=p.steps.map(x=>x.out).join("\n");say("vres");$("own").value=FIRST.join(", ");newPile();drawSteps()}
+PUZ.forEach(p=>{const b=document.createElement("button");b.textContent=p.name;b.onclick=()=>load(p);$("tabs").append(b)});
+$("own").oninput=newPile;$("reset").onclick=()=>setPile(FIRST);
+$("rand").onclick=()=>setPile(Array.from({length:5},()=>1+Math.floor(Math.random()*20)));
+$("next").onclick=step;$("all").onclick=()=>{while(step());};$("again").onclick=clearRun;$("val").onclick=validate;
+$("runcode").onclick=runCode;$("mix").onclick=()=>{order=shuffle(P.steps);say("vres");clearRun();drawSteps()};
+load(PUZ[0]);
+</script>
+</body>
+</html>

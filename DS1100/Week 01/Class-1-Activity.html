@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CS/DS 1100: In-Class Activity 1</title><style>@page{size:letter;margin:.5in .65in}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:11pt/1.4 "Helvetica Neue",Arial,sans-serif;color:#1b1b1b;margin:0 auto;max-width:7.2in}.predict{--c:#8a5a12;--t:#fdf3dc}.note{--c:#1f4e79;--t:#e8f0f9}.howto{--c:#1a6b66;--t:#e3f4f2}.turn{--c:#6b3a86;--t:#f3eaf8}.break{--c:#a33a24;--t:#fcebe6}
+.top{display:flex;justify-content:space-between;align-items:center;background:#1f4e79;color:#fff;border-bottom:5px solid #e0a63a;border-radius:6px;padding:10px 16px}
+.top small{color:#f2c76d;font-weight:600;font-size:9.5pt}h1{font-size:17pt;margin:1px 0}.top .d{color:#dbe7f3;font-size:10pt}
+h2{font-size:12.5pt;margin:15px 0 5px;color:var(--c);display:flex;align-items:center;gap:8px}
+h2 b{background:var(--c);color:#fff;border-radius:5px;min-width:24px;height:24px;display:grid;place-items:center}
+h2 i{font:600 9pt "Helvetica Neue",Arial,sans-serif;margin-left:auto;background:var(--t);border:1px solid var(--c);border-radius:4px;padding:1px 8px}
+p{margin:4px 0}.name{margin:8px 0 2px}.ln{display:inline-block;border-bottom:1px solid #555}
+table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid var(--c,#1f4e79);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--t,#eef4fa)}
+.w{border-bottom:1px solid #777;height:28px}.box{border:1.5px solid var(--c,#1f4e79);border-radius:5px;padding:6px 10px}.box.fill{background:var(--t)}
+pre{font:10.5pt/1.5 Menlo,Consolas,monospace;margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pb{break-before:page}
+.k{color:#b3202a;font-weight:600}.call{background:var(--t);border:1px solid var(--c);border-left:8px solid var(--c);border-radius:6px;padding:8px 14px;margin:9px 0}.call>b:first-child{color:var(--c)}
+ul,ol{margin:4px 0;padding-left:1.4em}tr,.box,.two,.call{break-inside:avoid}h2{break-after:avoid}</style></head><body><div class="top"><div><small>CS/DS 1100: Applied Programming and Problem Solving with Python | Plan it. Code it. Break it.</small><h1>In-Class Activity 1: Thinking in steps</h1><span class="d">Week 1, Monday, January 11, 2027</span></div><svg width="58" viewBox="0 0 96 60" aria-hidden="true"><rect x="0" y="0" width="60" height="14" rx="4" fill="#e0a63a"/><rect x="18" y="23" width="60" height="14" rx="4" fill="#ffffff"/><rect x="36" y="46" width="60" height="14" rx="4" fill="#7fb2df"/></svg></div>
+<p class="name">Roster name (print clearly): <span class="ln" style="width:4.3in"></span></p>
+<p style="color:#a33a24;font-weight:700">Work with your neighbor. Everyone hands in their own sheet.</p>
+<div class="turn"><h2 class="turn"><b>1</b>Solve one by hand<i>Your turn</i></h2>
+<p>Find the highest card. You see one card at a time, remember only one number, and can't go back.</p>
+<table><tr><th style="width:36%">Card turned over</th><td>4</td><td>9</td><td>2</td><td>9</td><td>7</td></tr><tr><th>Number I remember now</th><td>4</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+</div><div class="turn"><h2 class="turn"><b>2</b>Plan<i>Your turn</i></h2>
+<p>Write steps that should work for <b><i>any</i></b> pile. Someone who does exactly what you write, and nothing more, must be able to follow them.</p>
+<div class="w">1. </div><div class="w">2. </div><div class="w">3. </div><div class="w">4. </div><div class="w">5. </div><div class="w">6. </div>
+<p style="margin-top:8px"><b>Now compare.</b> Open the <a href="../widgets/line-shuffler.html" target="_blank" style="color:#1f4e79;font-weight:700">Line Shuffler</a> (link in Part 5 of the notebook) and choose <b>1. Highest card</b>. Order its steps until <b>Validate my plan</b> says "Correct". Your wording may differ.</p>
+</div><div class="break"><h2 class="break"><b>3</b>Choose tests, then swap<i>Break it</i></h2>
+<p>Fill in a pile and the right answer for each row. Then swap sheets. Follow your partner's plan <b>exactly</b> and write what happens.</p>
+<table><tr><th style="width:24%">Kind of pile</th><th style="width:22%">Cards</th><th style="width:22%">Should say</th><th>What the plan did</th></tr><tr><td>Typical</td><td>3, 8, 5</td><td></td><td style="width:26%"></td></tr><tr><td>Highest card first</td><td></td><td></td><td style="width:26%"></td></tr><tr><td>Highest card last</td><td></td><td></td><td style="width:26%"></td></tr><tr><td>All the same</td><td></td><td></td><td style="width:26%"></td></tr><tr><td>One card</td><td></td><td></td><td style="width:26%"></td></tr><tr><td>No cards</td><td></td><td></td><td style="width:26%"></td></tr></table>
+</div><div class="pb"></div>
+<div class="turn"><h2 class="turn"><b>4</b>Find the fail case and fix it<i>Your turn</i></h2>
+<p><b>a.</b> In the Line Shuffler, run <b>1. Highest card</b> on your Question 3 piles. Which ones fail, and why?</p>
+<div class="w"></div><div class="w"></div>
+<p style="margin-top:8px"><b>b.</b> In the Line Shuffler, choose <b>2. Highest card, any pile size</b>. Put the steps in order and validate your plan. Then test the piles from part a again. Which one is fixed, and which step fixed it?</p>
+<div class="w"></div><div class="w"></div>
+<div class="call predict"><b>Warning: neither plan covers an empty pile.</b> With no cards, there is no first card to look at, so both plans get stuck. The problem never says what the answer should be.</div>
+</div>
+<div class="howto"><h2 class="howto"><b>5</b>What does it print?<i>Predict</i></h2>
+<p><b>First, observe the code and its output in Part 7 of the notebook</b>, "Your first program".</p>
+<p>Then use what you noticed to write exactly what each program below prints.</p>
+<div class="two"><div class="box fill"><b>Program A</b><pre>print("Lights on")
+print("Unlock the door")
+print("Lights off")</pre></div><div class="box"><b>Output of A</b><pre class="k" style="min-height:.8in"></pre></div></div>
+<div class="two" style="margin-top:10px"><div class="box fill"><b>Program B</b><pre>print("3 + 4")
+print(3 + 4)
+print("Total:", 3 + 4)</pre></div><div class="box"><b>Output of B</b><pre class="k" style="min-height:.8in"></pre></div></div>
+</div><div class="turn" style="padding-bottom:.5in"><h2 class="turn"><b>6</b>Write your first program<i>Your turn</i></h2>
+<p>Write a program that announces an event of your own in at least three lines. Make Python do the arithmetic in one of them. <b>Write your code directly in the box below.</b> You will run it in the next class.</p>
+<div class="box" style="min-height:1.9in"><pre class="k"></pre></div>
+</div></body></html>

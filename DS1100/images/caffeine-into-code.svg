@@ -1,0 +1,26 @@
+<svg viewBox="0 0 300 284" width="100%" role="img" font-family="Helvetica, Arial, sans-serif"><title>Turning coffee into code</title><desc>A puzzled student pours a pot of coffee into a funnel on top of a computer, and code appears on the screen.</desc>
+<defs><clipPath id="pot"><path transform="translate(172 150) rotate(42)" d="M-19 -16H19L27 22Q27 28 21 28H-21Q-27 28 -27 22Z"/></clipPath></defs>
+<rect x="8" y="6" width="236" height="76" rx="16" fill="#fdf3dc" stroke="#1b1b1b" stroke-width="2"/>
+<g text-anchor="middle" style="font-size:15px; fill:#1b1b1b"><text x="126" y="29" style="font-size:15px; fill:#1b1b1b">So this class is really about</text><text x="126" y="49" style="font-size:15px; fill:#1b1b1b">turning caffeine into code?</text><text x="126" y="69" style="font-size:15px; fill:#1b1b1b">Nobody mentioned that!</text></g>
+<circle cx="84" cy="91" r="4.5" fill="#fdf3dc" stroke="#1b1b1b" stroke-width="2"/><circle cx="80" cy="103" r="2.5" fill="#fdf3dc" stroke="#1b1b1b" stroke-width="2"/>
+<path d="M22 277V240Q22 208 56 206H90Q122 208 122 240V277Z" fill="#6b3a86" stroke="#1b1b1b" stroke-width="2"/>
+<path d="M62 190H84V208Q73 218 62 208Z" fill="#c98d63" stroke="#1b1b1b" stroke-width="2"/>
+<path d="M42 160Q36 112 73 110Q112 112 105 162Q112 190 96 194H50Q34 190 42 160Z" fill="#3a2a20" stroke="#1b1b1b" stroke-width="2"/>
+<ellipse cx="73" cy="160" rx="27" ry="33" fill="#c98d63" stroke="#1b1b1b" stroke-width="2"/>
+<path d="M46 150Q50 122 74 124Q98 122 100 150Q88 146 80 134Q68 148 46 150Z" fill="#3a2a20"/>
+<g fill="#fff" stroke="#1b1b1b" stroke-width="2"><circle cx="62" cy="160" r="9.5"/><circle cx="85" cy="160" r="9.5"/><path d="M71.500 160H75.500"/></g>
+<circle cx="65" cy="161" r="3" fill="#1b1b1b"/><circle cx="88" cy="161" r="3" fill="#1b1b1b"/>
+<path d="M54 147Q61 143 68 147M79 144Q86 138 93 143" fill="none" stroke="#1b1b1b" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M66 181Q73 176 82 180" fill="none" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(172 150) rotate(42)" fill="none" stroke="#1b1b1b"><path d="M-23 -6H-38V18H-27" stroke-width="6" stroke-linejoin="round"/><path d="M-19 -16H19L27 22Q27 28 21 28H-21Q-27 28 -27 22Z" fill="#eef4fa" stroke-width="2"/></g>
+<rect x="120" y="153" width="100" height="50" fill="#5a3a1e" clip-path="url(#pot)"/>
+<g transform="translate(172 150) rotate(42)" fill="none" stroke="#1b1b1b"><path d="M-19 -16H19L27 22Q27 28 21 28H-21Q-27 28 -27 22Z" stroke-width="2"/><path d="M-20 -21H17L27 -16H-20Z" fill="#e0a63a" stroke-width="2" stroke-linejoin="round"/></g>
+<path d="M203 157Q213 162 213 184" fill="none" stroke="#5a3a1e" stroke-width="5" stroke-linecap="round"/>
+<path d="M104 226Q134 214 143 140" fill="none" stroke="#1b1b1b" stroke-width="23" stroke-linecap="round"/><path d="M104 226Q134 214 143 142" fill="none" stroke="#6b3a86" stroke-width="19" stroke-linecap="round"/>
+<circle cx="144" cy="135" r="10" fill="#c98d63" stroke="#1b1b1b" stroke-width="2"/>
+<path d="M190 180H238L221 194V202H207V194Z" fill="#e0a63a" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/>
+<rect x="164" y="202" width="102" height="64" rx="6" fill="#1b1b1b"/><rect x="170" y="208" width="90" height="52" rx="2" fill="#1f4e79"/>
+<g font-family="monospace"><text x="176" y="224" style="font-size:11px; font-family:monospace; fill:#ffffff">caffeine</text><text x="176" y="238" style="font-size:11px; font-family:monospace; fill:#ffffff">   ↓</text><text x="176" y="253" style="font-size:11px; font-family:monospace; fill:#f0c56a">print("hi")</text></g>
+<path d="M200 266H230L236 277H194Z" fill="#d1d1d1" stroke="#1b1b1b" stroke-width="2"/>
+<path d="M4 278H296" stroke="#1b1b1b" stroke-width="2" stroke-linecap="round"/>
+</svg>
