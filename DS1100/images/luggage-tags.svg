@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" font-family="Helvetica, Arial, sans-serif">
+<clipPath id="c"><rect x="3" y="3" width="634" height="554" rx="17"/></clipPath>
+<rect x="2" y="2" width="636" height="556" rx="18" fill="#ece4f4"/>
+<g clip-path="url(#c)">
+<rect x="290" y="462" width="360" height="30" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="4"/>
+<path d="M334 464 l-12 26 M404 464 l-12 26 M474 464 l-12 26 M544 464 l-12 26 M614 464 l-12 26" stroke="#8a8a8a" stroke-width="3"/>
+<rect x="290" y="492" width="360" height="80" fill="#1f4e79" stroke="#1b1b1b" stroke-width="4"/>
+<text x="464" y="535" font-size="27" font-weight="bold" letter-spacing="1.5" text-anchor="middle" fill="#fff">COMPUTER MEMORY</text>
+<g transform="translate(-22 46) scale(1.85)" stroke="#1b1b1b" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M22 277V240Q22 208 56 206H90Q122 208 122 240V277Z" fill="#6b3a86"/>
+<path d="M62 190H84V208Q73 218 62 208Z" fill="#c98d63"/>
+<path d="M42 160Q36 112 73 110Q112 112 105 162Q112 190 96 194H50Q34 190 42 160Z" fill="#3a2a20"/>
+<ellipse cx="73" cy="160" rx="27" ry="33" fill="#c98d63"/>
+<path d="M46 150Q50 122 74 124Q98 122 100 150Q88 146 80 134Q68 148 46 150Z" fill="#3a2a20" stroke="none"/>
+<g fill="#fff"><circle cx="62" cy="160" r="9.5"/><circle cx="85" cy="160" r="9.5"/><path d="M71.5 160H75.5"/></g>
+<g fill="#1b1b1b" stroke="none"><circle cx="66" cy="161" r="3"/><circle cx="89" cy="161" r="3"/></g>
+<path d="M54 146Q61 141 68 145M79 145Q86 140 93 145" fill="none" stroke-width="2.4"/>
+<path d="M64 177Q74 187 84 177" fill="none"/></g>
+</g>
+<rect x="18" y="18" width="318" height="146" rx="28" fill="#fdf3dc" stroke="#1b1b1b" stroke-width="4"/>
+<text font-size="28" text-anchor="middle" fill="#1b1b1b"><tspan x="177" y="62">I need <tspan font-family="Menlo, monospace" font-weight="bold" fill="#6b3a86">price</tspan>.</tspan><tspan x="177" y="99">I don't look for 50.</tspan><tspan x="177" y="136">I look for the tag!</tspan></text>
+<circle cx="126" cy="184" r="9" fill="#fdf3dc" stroke="#1b1b1b" stroke-width="4"/><circle cx="119" cy="208" r="5" fill="#fdf3dc" stroke="#1b1b1b" stroke-width="4"/>
+<path d="M174 470 Q250 462 316 398" fill="none" stroke="#1b1b1b" stroke-width="43" stroke-linecap="round"/><path d="M174 470 Q250 462 314 401" fill="none" stroke="#6b3a86" stroke-width="35" stroke-linecap="round"/>
+<path d="M326 383 L358 364" stroke="#1b1b1b" stroke-width="18" stroke-linecap="round"/><circle cx="321" cy="387" r="19" fill="#c98d63" stroke="#1b1b1b" stroke-width="4"/><path d="M323 385 L357 365" stroke="#c98d63" stroke-width="11" stroke-linecap="round"/>
+<g transform="translate(384 302) scale(1.18)">
+<path d="M53.0 0 v-22 q0 -12 12 -12 h40 q12 0 12 12 v22" fill="none" stroke="#1b1b1b" stroke-width="11" stroke-linejoin="round"/>
+<path d="M53.0 0 v-22 q0 -12 12 -12 h40 q12 0 12 12 v22" fill="none" stroke="#8a5a12" stroke-width="4" stroke-linejoin="round"/>
+<rect x="18" y="124" width="20" height="12" rx="4" fill="#1b1b1b"/><rect x="132" y="124" width="20" height="12" rx="4" fill="#1b1b1b"/>
+<rect x="0" y="0" width="170" height="126" rx="16" fill="#e0a63a" stroke="#1b1b1b" stroke-width="4"/>
+<path d="M20 2 v122 M150 2 v122" stroke="#8a5a12" stroke-width="6"/>
+<rect x="34" y="48" width="102" height="54" rx="8" fill="#ffffff" stroke="#1b1b1b" stroke-width="3"/>
+<text x="85.0" y="85" font-family="Menlo, monospace" font-size="29" font-weight="bold" text-anchor="middle" fill="#1b1b1b">50</text>
+<path d="M59.0 -28 C 25.0 -40, 23.0 -6, 31.0 14" fill="none" stroke="#1b1b1b" stroke-width="3"/>
+<g transform="rotate(-5 31.0 14)"><path d="M19.0 12 h92 q6 0 6 6 v30 q0 6 -6 6 h-92 l-14 -14 v-14 z" fill="#fdf3dc" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="23.0" cy="33" r="4.5" fill="#1b1b1b"/><text x="35.0" y="42" font-family="Menlo, monospace" font-size="25" font-weight="bold" fill="#6b3a86">price</text></g></g>
+<g fill="#1b1b1b"><text x="372" y="58" font-size="31" font-weight="bold" fill="#1f4e79">Identifier</text><text x="372" y="88" font-size="25">the name on the tag</text>
+<text x="426" y="146" font-size="31" font-weight="bold" fill="#1f4e79">Value</text><text x="426" y="176" font-size="25">what is stored</text></g>
+<g fill="none" stroke="#1f4e79" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M384 104 C 366 170, 374 250, 398 306"/><path d="M380 296 L400 310 L405 286"/>
+<path d="M604 166 C 640 230, 636 385, 556 402"/><path d="M573 386 L553 403 L577 412"/></g>
+<rect x="2" y="2" width="636" height="556" rx="18" fill="none" stroke="#1f4e79" stroke-width="4"/>
+</svg>

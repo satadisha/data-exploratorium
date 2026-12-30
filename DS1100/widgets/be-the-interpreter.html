@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be the Interpreter | CS/DS 1100</title>
+
+<!-- =====================================================================
+     PROBLEM MENU: ADD NEW PROBLEMS HERE
+     =====================================================================
+     To add a problem, copy one whole block, from <script type="text/python"
+     to </script>, paste it below the last one, and change it. Paste the
+     Python code exactly as it is, with its indentation.
+
+     Each block needs:
+       data-id      a short name for the web address, in kebab-case. Every
+                    problem needs a different one. This link opens the problem:
+                    be-the-interpreter.html#seat-swap
+       data-unit    the heading in the menu. Problems with the same heading
+                    are grouped together, in the order they appear here.
+       data-name    the name students see in the menu.
+
+     Optional:
+       data-from      where the problem comes from, shown in parentheses.
+       data-packages  packages this problem imports, separated by spaces,
+                      such as "numpy pandas". math and random always work.
+       data-steps     how many lines may run before the widget stops the
+                      program. The default is 500.
+       data-check     a Python condition, tested when the program ends. Use
+                      first["name"] for the first value a variable held.
+       data-pass      the message when the condition is True.
+       data-fail      the message when the condition is False.
+
+     In data-check, use single quotes inside the double quotes.
+     The repository is public, so do not put solutions here.
+     ===================================================================== -->
+
+<script type="text/python" data-id="price-and-total"
+  data-unit="Unit 1: Python fundamentals" data-name="Price and total">
+price = 20
+total = price * 3
+price = 25
+print(price, total)
+</script>
+
+<script type="text/python" data-id="seat-swap"
+  data-unit="Unit 1: Python fundamentals" data-name="Seat swap"
+  data-check="seat_a == first['seat_b'] and seat_b == first['seat_a']"
+  data-pass="The seats swapped. Your code works!"
+  data-fail="The seats did not swap. Edit the code, then dry run it again.">
+seat_a = "Maya"
+seat_b = "Leo"
+seat_a = seat_b
+seat_b = seat_a
+print(seat_a, seat_b)
+</script>
+
+<script type="text/python" data-id="vending-machine-change"
+  data-unit="Unit 1: Python fundamentals" data-name="Vending machine change">
+cents = 68
+quarters = cents // 25
+cents = cents % 25
+dimes = cents // 10
+cents = cents % 10
+print(quarters, dimes, cents)
+</script>
+
+<script type="text/python" data-id="game-points"
+  data-unit="Unit 1: Python fundamentals" data-name="Game points">
+points = 10
+points += 5
+points *= 2
+points -= 4
+points %= 10
+print(points)
+</script>
+
+<!-- ================== END OF THE PROBLEM MENU ================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#16161d;--mut:#55525f;--sky:#bfe3f7;--sun:#ffdf6b;--coral:#ff9d7e;--now:#fff3bf;--bad:#ffdcdf;--no:#a5271d;--ok:#146443;--dash:#8b86a0;--mono:Menlo,Consolas,"DejaVu Sans Mono",monospace;--n:2}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.45 "Space Grotesk",system-ui,sans-serif}
+header{background:var(--sky);border-bottom:2.5px solid var(--ink)}
+.wrap{max-width:1000px;margin:0 auto;padding:16px 24px}
+.course{font-size:15px;font-weight:500}
+h1{font-size:38px;line-height:1.15;letter-spacing:-.03em;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.spread{justify-content:space-between}
+.card{border:2px solid var(--ink);border-radius:12px;padding:14px 16px;margin-top:16px}
+button,select,input{font:500 16px "Space Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;height:42px;padding:0 16px}
+button{cursor:pointer}
+.row>button{box-shadow:3px 3px 0 var(--ink)}
+.row>button:active{transform:translate(2px,2px);box-shadow:none}
+:focus-visible{outline:3px solid #6a4fd0;outline-offset:2px}
+#go{background:var(--coral)}
+.mode[aria-pressed=true]{background:var(--sun)}
+[hidden]{display:none!important}
+.switch{font-weight:500;cursor:pointer;display:flex;gap:9px;align-items:center}
+.switch input{appearance:none;width:46px;height:26px;border-radius:13px;padding:0;margin:0;position:relative;cursor:pointer}
+.switch input::before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--ink);left:3px;top:3px;transition:left .15s}
+.switch input:checked{background:var(--coral)}.switch input:checked::before{left:23px}
+.menu{display:block;font-weight:700;margin-bottom:6px}
+#prob{flex:1 1 280px;min-width:0}
+#status{margin-top:14px;border-radius:8px;background:var(--sky);padding:9px 14px;font-weight:500;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#status button{height:36px}
+.small{font-size:14px}
+#beltbox{overflow-x:auto}
+#belt{min-width:100%;width:max-content}
+#bags{display:flex;gap:14px;min-height:92px;padding:0 10px;align-items:flex-end}
+#bags>span{align-self:center;font-size:15px}
+.case{flex:0 0 98px}.case svg{display:block;width:98px}
+.arrive{animation:roll .6s ease-out}
+@keyframes roll{from{transform:translateX(-70px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.arrive{animation:none}.switch input::before{transition:none}}
+.line{display:grid;grid-template-columns:30px minmax(0,1.15fr) minmax(0,1fr);gap:4px 10px;align-items:center;padding:4px 6px}
+.line.now{background:var(--now)}.line.bad{background:var(--bad)}
+.num{font-weight:500;font-size:15px;text-align:right}
+.code{display:flex;gap:2px}
+.line input{height:36px;padding:0 9px;font:14.5px var(--mono);border-width:1.5px;border-radius:6px;width:100%;min-width:0}
+.line input:focus-visible{outline-offset:-2px}
+.code input{flex:1;border-style:dashed;border-color:var(--dash)}
+.code button{border:0;background:none;width:27px;height:36px;padding:0;font-size:19px;flex:none;border-radius:6px}
+.code button:hover{background:#0001}
+.vals{display:grid;grid-template-columns:repeat(var(--n),minmax(78px,1fr));gap:6px;overflow-x:auto;padding:2px}
+.vals.one{grid-template-columns:1fr}
+.vals code,.head code{font:14.5px var(--mono);padding:0 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.vals label span{display:none;font:13px var(--mono)}
+.head{font-size:15px;font-weight:500}.head .vals{padding:0 2px}
+.quiet{font-size:14px;color:var(--mut)}
+#msg{min-height:26px;margin:12px 0;font-weight:500;overflow-wrap:anywhere;white-space:pre-line}
+#msg.ok{color:var(--ok)}#msg.no{color:var(--no)}
+#msg.err{background:var(--bad);border:2px solid var(--no);border-radius:8px;padding:11px 14px;display:grid;gap:4px}
+#msg code{font:14.5px var(--mono);white-space:pre-wrap}
+#ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;background:var(--sky);border-radius:8px;padding:11px 14px}
+#ask label{font:14.5px var(--mono)}#ask input{flex:1 1 160px;min-width:0;font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:760px){
+ .wrap{padding:14px 14px}h1{font-size:30px}.card{padding:12px 10px}
+ .head{display:none}
+ .line{grid-template-columns:22px minmax(0,1fr);padding:6px 4px}
+ .vals{grid-column:2;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+ .vals:empty{display:none}
+ .vals label span,.vals .cell span{display:block;color:var(--mut);padding:0 2px}
+ .vals .cell code{padding:0 2px}
+ .line input{font-size:16px}
+}
+.vals .cell{min-width:0;display:grid}.vals .cell span{font:13px var(--mono)}
+@media (min-width:761px){.vals .cell span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="course">CS/DS 1100: Applied Programming and Problem Solving with Python</div>
+  <div class="row spread"><h1>Be the interpreter</h1>
+  <label class="switch">Auto-run <input type="checkbox" role="switch" id="auto"></label></div>
+</div></header>
+<main class="wrap">
+  <label class="menu" for="prob">Problem menu</label>
+  <div class="row"><select id="prob"></select>
+    <button class="mode" id="dry" aria-pressed="true">Dry run</button>
+    <button class="mode" id="watch" aria-pressed="false">Watch it run</button></div>
+  <div id="status" role="status"><span id="stext">Getting Python ready. The first visit takes the longest. You can read the program while you wait.</span><button id="stop" hidden>Stop</button></div>
+  <section class="card" aria-label="Computer memory">
+    <div class="small" id="when" style="margin-bottom:6px"></div>
+    <div id="beltbox"><div id="belt"><div id="bags"></div>
+    <svg width="100%" height="20" aria-hidden="true" style="display:block"><defs><pattern id="rollers" width="22" height="20" patternUnits="userSpaceOnUse"><circle cx="11" cy="12" r="5.5" fill="#fff" stroke="#16161d" stroke-width="1.6"/></pattern></defs><rect width="100%" height="20" fill="url(#rollers)"/><rect width="100%" height="6" rx="3" fill="#16161d"/></svg></div></div>
+  </section>
+  <section class="card" aria-label="Program">
+    <div id="lines"></div>
+    <form id="ask" hidden><label for="given"></label><input id="given" autocomplete="off" spellcheck="false"><button>Enter</button></form>
+    <div id="msg" aria-live="polite" aria-atomic="true"></div>
+    <div class="row"><button id="go">Check this line</button><button id="back">Back one line</button><button id="show">Show me</button><button id="over">Start over</button><button id="orig">Original code</button></div>
+  </section>
+  <p class="small">Edit any line, then press Enter. Use + to add a line below and × to remove one. This tool is for short practice programs. For longer code, or to load a dataset, use Jupyter or PyCharm.</p>
+</main>
+
+<!-- Python side: runs the program once and records what each executed line did. -->
+<script type="text/plain" id="tracer">
+import ast, builtins, io, json, random, sys, traceback, types
+
+FILE = "<program>"
+HIDE = (types.ModuleType, types.FunctionType, types.BuiltinFunctionType, type)
+
+class NeedInput(BaseException): pass
+class TooMany(BaseException): pass
+class Blocked(ImportError): pass
+
+def show(v):
+    """How a value looks in memory, with double quotes around text."""
+    try:
+        if type(v) is str:
+            r = repr(v[:500]) if '"' in v else '"' + repr("'" + v[:500])[2:]
+        else:
+            r = repr(v)
+    except Exception:
+        r = "(too large to show)"
+    return r if len(r) <= 500 else r[:499] + "…"
+
+def record(v):
+    d = {"t": type(v).__name__, "r": show(v)}
+    if type(v) is str:
+        d["s"] = v[:500]
+    return d
+
+def stored_names(tree):
+    """Variable names in the order the program assigns them."""
+    out = []
+    def walk(n):
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda,
+                          ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+            return
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store) and n.id not in out:
+            out.append(n.id)
+        for c in ast.iter_child_nodes(n):
+            walk(c)
+    walk(tree)
+    return out
+
+def fill_in(src, node, mem):
+    """The expression with each variable replaced by its value, or None."""
+    seg = ast.get_source_segment(src, node)
+    if seg is None or "\n" in seg:
+        return None, None
+    if any(isinstance(n, (ast.JoinedStr, ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp,
+                          ast.GeneratorExp, ast.NamedExpr)) for n in ast.walk(node)):
+        return seg, seg
+    raw, base = seg.encode(), node.col_offset
+    spots = [(n.col_offset - base, n.end_col_offset - base, mem[n.id]["r"]) for n in ast.walk(node)
+             if isinstance(n, ast.Name) and n.id in mem]
+    for a, b, r in sorted(spots, reverse=True):
+        if r.startswith("-") and len(spots) + len(seg) > len(r):
+            r = "(" + r + ")"
+        raw = raw[:a] + r.encode() + raw[b:]
+    return seg, raw.decode()
+
+def same(a, b):
+    return a.replace("'", '"').replace(" ", "") == b.replace("'", '"').replace(" ", "")
+
+def explain(src, nodes, step):
+    pre, now = step["pre"], step["vars"]
+    if len(nodes) != 1:
+        return "Python runs this line."
+    n = nodes[0]
+    if isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)) and n.value is not None:
+        t = n.targets[0] if isinstance(n, ast.Assign) else n.target
+        if isinstance(t, ast.Name) and t.id in now and not (isinstance(n, ast.Assign) and len(n.targets) > 1):
+            name, r = t.id, now[t.id]["r"]
+            if isinstance(n, ast.AugAssign):
+                seg, sub = fill_in(src, n.value, pre)
+                if seg is None or name not in pre:
+                    return f"Python updates {name}. It now holds {r}."
+                ops = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.FloorDiv: "//",
+                       ast.Mod: "%", ast.Pow: "**"}
+                o = ops.get(type(n.op))
+                if o is None:
+                    return f"Python updates {name}. It now holds {r}."
+                if isinstance(n.value, (ast.BinOp, ast.UnaryOp, ast.BoolOp, ast.Compare, ast.IfExp)):
+                    seg, sub = f"({seg})", f"({sub})"
+                return f"{name} {o} {seg} becomes {pre[name]['r']} {o} {sub}, which is {r}. Python stores it in {name}."
+            if isinstance(n.value, ast.Constant):
+                return f"Python stores {r} in {name}."
+            if isinstance(n.value, ast.Name):
+                return f"Python looks up {n.value.id}, finds {r}, and stores it in {name}."
+            seg, sub = fill_in(src, n.value, pre)
+            if seg is None:
+                return f"Python works out the right side and stores {r} in {name}."
+            if same(seg, r):
+                return f"Python stores {r} in {name}."
+            if seg == sub:
+                return f"{seg} gives {r}. Python stores it in {name}."
+            return f"{seg} becomes {sub}, which is {r}. Python stores it in {name}."
+    if isinstance(n, ast.For):
+        ch = [k for k in now if isinstance(n.target, ast.Name) and k == n.target.id]
+        if step["last"]:
+            return "The loop has no more values, so it ends."
+        return f"The loop puts {now[ch[0]]['r']} in {ch[0]}." if ch else "The loop takes its next value."
+    if isinstance(n, (ast.If, ast.While)):
+        seg, sub = fill_in(src, n.test, pre)
+        if seg is None or seg == sub:
+            return "Python checks the condition."
+        return f"Python checks the condition: {seg} becomes {sub}."
+    if isinstance(n, (ast.Import, ast.ImportFrom)):
+        return "Python loads what this line imports."
+    if isinstance(n, ast.FunctionDef):
+        return f"Python remembers the function {n.name}. Its lines run only when it is called."
+    if step["out"] is not None:
+        return "print() shows: " + step["out"]
+    ch = [f"{k} now holds {now[k]['r']}" for k in now if pre.get(k) != now[k]]
+    if ch:
+        return "Python runs this line: " + ", ".join(ch) + "."
+    return "Python runs this line. Memory does not change."
+
+def run_program(request):
+    q = json.loads(request)
+    src, given, limit, allowed = q["code"], q["inputs"], q["limit"], set(q["allowed"])
+    res = {"steps": [], "error": None, "need": None, "names": None, "goal": None}
+
+    def failure(e, line, kind="python"):
+        text = traceback.format_exception_only(e)[-1].strip()
+        res["error"] = {"kind": kind, "line": line, "type": type(e).__name__, "text": text[:600]}
+
+    try:
+        tree = ast.parse(src, FILE)
+        code = compile(src, FILE, "exec")
+    except SyntaxError as e:
+        failure(e, e.lineno or 1, "syntax")
+        return json.dumps(res)
+    except (ValueError, RecursionError, MemoryError) as e:
+        failure(e, 1, "syntax")
+        return json.dumps(res)
+
+    res["names"] = stored_names(tree)
+    starts, owner = {}, {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.stmt):
+            starts.setdefault(n.lineno, []).append(n)
+            if not hasattr(n, "body"):
+                for k in range(n.lineno + 1, n.end_lineno + 1):
+                    owner[k] = n.lineno
+    spans = set(owner.values())
+
+    used, asked = 0, None
+    def my_input(prompt=""):
+        nonlocal used, asked
+        if used < len(given):
+            used += 1
+            return given[used - 1]
+        asked = str(prompt)[:300]
+        raise NeedInput()
+
+    def my_import(name, *a, **k):
+        if name.split(".")[0] not in allowed and sys._getframe(1).f_code.co_filename == FILE:
+            raise Blocked(name.split(".")[0])
+        return builtins.__import__(name, *a, **k)
+
+    space = {"__name__": "__main__",
+             "__builtins__": dict(vars(builtins), input=my_input, __import__=my_import)}
+    first, count, cur, buf = {}, 0, None, io.StringIO()
+
+    def snap():
+        out = {}
+        for k, v in list(space.items()):
+            if not k.startswith("__") and not isinstance(v, HIDE):
+                out[k] = record(v)
+                first.setdefault(k, v)
+        return out
+
+    def finish():
+        nonlocal cur
+        if cur is None:
+            return
+        step, cur = cur, None
+        step["vars"], text = snap(), buf.getvalue()
+        buf.seek(0); buf.truncate()
+        step["out"] = (text[:-1] if text.endswith("\n") else text)[:1000] if text else None
+        res["steps"].append(step)
+
+    def local(frame, event, arg):
+        nonlocal count, cur
+        if event == "line":
+            line = frame.f_lineno
+            if frame.f_code is code:
+                line = owner.get(line, line)
+                if cur is not None and cur["line"] == line and line in spans:
+                    return local
+                finish()
+            count += 1
+            if count > limit:
+                raise TooMany()
+            if frame.f_code is code:
+                before = res["steps"][-1]["vars"] if res["steps"] else {}
+                cur = {"line": line, "pre": before}
+        return local
+
+    def tracer(frame, event, arg):
+        return local if frame.f_code.co_filename == FILE else None
+
+    def where(e):
+        line, tb = 1, e.__traceback__
+        while tb:
+            if tb.tb_frame.f_code.co_filename == FILE:
+                line = tb.tb_lineno
+            tb = tb.tb_next
+        return owner.get(line, line)
+
+    random.seed(q["seed"])
+    old = sys.stdout
+    sys.stdout = buf
+    try:
+        sys.settrace(tracer)
+        try:
+            exec(code, space)
+        finally:
+            sys.settrace(None)
+        finish()
+    except NeedInput:
+        res["need"] = {"line": cur["line"] if cur else 1, "prompt": asked}
+    except TooMany as e:
+        res["error"] = {"kind": "steps", "line": where(e), "type": "", "text": ""}
+    except Blocked as e:
+        res["error"] = {"kind": "package", "line": where(e), "type": "", "text": str(e)}
+    except SystemExit:
+        finish()
+    except BaseException as e:
+        failure(e, where(e))
+    finally:
+        sys.stdout = old
+
+    steps = res["steps"]
+    for i, s in enumerate(steps):
+        nodes = starts.get(s["line"], [])
+        n = nodes[0] if len(nodes) == 1 else None
+        s["last"] = False
+        if isinstance(n, ast.For):
+            inside = i + 1 < len(steps) and n.lineno < steps[i + 1]["line"] <= n.body[-1].end_lineno
+            stopped = i + 1 == len(steps) and (res["error"] or res["need"])
+            one_line = n.body[0].lineno == n.lineno
+            s["last"] = not (inside or stopped or one_line)
+        s["why"] = explain(src, nodes, s)
+        assigns = isinstance(n, (ast.Assign, ast.AugAssign, ast.AnnAssign)) or (isinstance(n, ast.For) and not s["last"])
+        s["kind"] = "vars" if assigns or s["vars"] != s["pre"] else "out" if s["out"] is not None else "none"
+    for s in steps:
+        s["changed"] = [k for k in s["vars"] if s["pre"].get(k) != s["vars"][k]]
+        s["set"] = [t.id for n in starts.get(s["line"], []) for t in
+                    (n.targets if isinstance(n, ast.Assign) else [getattr(n, "target", None)])
+                    if isinstance(t, ast.Name)]
+        del s["last"]
+        for k in s["vars"]:
+            if k not in res["names"]:
+                res["names"].append(k)
+    if q["check"] and not res["error"] and not res["need"]:
+        try:
+            res["goal"] = bool(eval(q["check"], dict(space), {"first": first}))
+        except Exception:
+            res["goal"] = False
+    for s in steps:
+        del s["pre"]
+    return json.dumps(res)
+</script>
+
+<!-- Background worker: keeps the page responsive, so Stop always works. -->
+<script type="text/plain" id="worker">
+let py, run;
+onmessage = async ({data}) => {
+  try {
+    if (data.start) {
+      importScripts(data.base + "pyodide.js");
+      py = await loadPyodide({indexURL: data.base});
+      py.runPython(data.tracer);
+      run = py.globals.get("run_program");
+      return postMessage({ready: true});
+    }
+    const names = [...data.code.matchAll(/^\s*(?:import|from)\s+(\w+)/gm)].map(m => m[1]).filter(n => data.allowed.includes(n));
+    if (names.length) await py.loadPackagesFromImports(names.map(n => "import " + n).join("\n"));
+    postMessage({id: data.id, result: JSON.parse(run(JSON.stringify(data)))});
+  } catch (e) { postMessage({id: data.id, failed: String(e && e.message || e), start: !!data.start}); }
+};
+</script>
+
+<script>
+"use strict";
+(() => {
+/* ---------- Settings ---------- */
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.29.5/full/";
+const MAX_STEPS = 500;                    // lines executed; change per problem with data-steps
+const MAX_LINES = 100;                    // lines of code, not counting blank lines and comments
+const ALWAYS_ALLOWED = ["math", "random"];
+const FIRST_PROBLEM = "seat-swap";        // shown when the link names no problem
+
+const HINTS = {
+  NameError: "Python has not seen this name yet. Check its spelling, and check that an earlier line creates it.",
+  ZeroDivisionError: "This line divides by zero. Look at the value to the right of the division sign.",
+  TypeError: "This line uses a value of the wrong type, such as text where a number is needed.",
+  ValueError: "The type is right, but Python cannot use this value here. Look at the value inside the parentheses.",
+  IndentationError: "The spaces at the start of this line do not match the lines around it.",
+  TabError: "The spaces at the start of this line do not match the lines around it.",
+  SyntaxError: "Python cannot read this line, so none of the program runs. Look for a missing quote, parenthesis or operator.",
+  AttributeError: "This value does not have what comes after the dot. Check the spelling, and check the type of the value.",
+  IndexError: "This position does not exist. Remember that counting starts at 0.",
+  KeyError: "This key is not in the dictionary. Check its spelling."
+};
+const COLORS = [["#ffcdb8","#e8977a"],["#c9ebd9","#7fc4a4"],["#e2d6f7","#a78fd6"],["#ffd3e2","#e58fb0"]];
+
+/* ---------- Problems, read from the blocks at the top of this file ---------- */
+const problems = [...document.querySelectorAll('script[type="text/python"]')].map(s => ({
+  id: s.dataset.id, unit: s.dataset.unit || "Practice", name: s.dataset.name || s.dataset.id, from: s.dataset.from,
+  packages: (s.dataset.packages || "").split(/[\s,]+/).filter(Boolean), limit: +s.dataset.steps || MAX_STEPS,
+  check: s.dataset.check || "", pass: s.dataset.pass || "", fail: s.dataset.fail || "",
+  code: s.textContent.replace(/^\s*\n/, "").replace(/\s+$/, "").replace(/\t/g, "    ").split(/\r?\n/)
+}));
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const isCode = s => s.trim() && !s.trim().startsWith("#");
+
+let prob, code, run, names, cur, misses, typed, inputs, seed, watching = false, drawing = false;
+
+/* ---------- Python in the background ---------- */
+let worker, ready = false, busy = false, waiting = null, runId = 0, slow, after = null;
+function startPython() {
+  ready = busy = false;
+  const text = $("worker").textContent;
+  worker = new Worker(URL.createObjectURL(new Blob([text], {type: "text/javascript"})));
+  worker.onmessage = ({data}) => {
+    if (data.ready) { ready = true; status(""); if (waiting) send(); return; }
+    if (data.start) return noPython();
+    clearTimeout(slow); busy = false; status("");
+    if (waiting) return send();
+    if (data.id !== runId) return;
+    if (data.failed) return finishRun({steps: [], names: null, error: {kind: "other", line: 1, text: data.failed}});
+    finishRun(data.result);
+  };
+  worker.onerror = noPython;
+  worker.postMessage({start: true, base: PYODIDE, tracer: $("tracer").textContent});
+}
+function noPython() { ready = false; status("Python could not load. Check your internet connection, then reload this page."); }
+function status(text, stop) { $("status").hidden = !text; $("stext").textContent = text; $("stop").hidden = !stop; }
+function askPython(then) { run = null; after = then; waiting = true; runId++; if (ready && !busy) send(); draw(); }
+function send() {
+  waiting = null; busy = true;
+  slow = setTimeout(() => status("Python is running your program.", true), 400);
+  worker.postMessage({id: runId, code: code.join("\n"), inputs, limit: prob.limit, check: prob.check, seed,
+    allowed: [...new Set([...ALWAYS_ALLOWED, ...problems.flatMap(p => p.packages)])]});
+}
+function finishRun(result) {
+  run = result;
+  if (run.names) names = run.names;
+  cur = Math.min(cur, run.steps.length);
+  draw();
+  const f = after; after = null; if (f) f();
+  if (run.error && run.error.kind !== "python" && run.error.kind !== "package") showError();
+}
+$("stop").onclick = () => {
+  worker.terminate(); clearTimeout(slow); waiting = null;
+  startPython();
+  status("Getting Python ready again.");
+  run = {steps: [], names: null, error: {kind: "stopped", line: 0}}; cur = 0; after = null;
+  draw(); showError();
+};
+
+/* ---------- Loading, restarting and editing ---------- */
+function guessNames() {
+  const out = [];
+  code.forEach(s => { const m = s.match(/^\s*([A-Za-z_]\w*)\s*(?:\*\*|\/\/|[-+*\/%])?=(?!=)/); if (m && !out.includes(m[1])) out.push(m[1]); });
+  return out;
+}
+function load(id) {
+  prob = problems.find(p => p.id === id) || problems.find(p => p.id === FIRST_PROBLEM) || problems[0];
+  $("prob").value = prob.id;
+  code = prob.code.slice(); inputs = []; names = guessNames(); seed = Math.floor(Math.random() * 1e9);
+  begin(); askPython(intro);
+}
+function begin() { cur = 0; misses = 0; typed = {}; }
+function intro() {
+  if (watching) return say("Press Run next line, and watch the belt.");
+  const s = run && run.steps[0];
+  say(s && s.kind === "vars" ? "Type the value of each variable after line " + s.line + ". Leave it blank if it does not exist yet." : prompt());
+}
+function restart() {
+  begin();
+  if (inputs.length) { inputs = []; askPython(intro); } else { draw(); if (run) run.error && run.error.kind !== "python" && run.error.kind !== "package" ? showError() : intro(); }
+}
+/* Lines before the first run of an edited line are still correct, so the student keeps them. */
+function keepUpTo(line) {
+  if (!run) { cur = 0; return; }
+  const k = run.steps.findIndex(s => s.line >= line);
+  if (k >= 0) cur = Math.min(cur, k);
+}
+function tooLong(list) {
+  if (list.filter(isCode).length <= MAX_LINES) return false;
+  say("Programs here can have up to " + MAX_LINES + " lines of code. For longer code, use Jupyter or PyCharm.", "no"); return true;
+}
+function commit(i, text) {
+  if (drawing || code[i] === text) return;
+  const next = code.slice(); next[i] = text.replace(/\t/g, "    ").replace(/\s+$/, "");
+  if (tooLong(next)) return draw();
+  const ran = run && run.steps.slice(0, cur).some(s => s.line === i + 1);
+  if (!watching) keepUpTo(i + 1);
+  code = next; edited(() => say(watching
+    ? "Line " + (i + 1) + " changed." + (ran ? " Memory now shows the new result." : " It has not run yet.")
+    : "Line " + (i + 1) + " changed. " + (nextLine() ? "Continue the dry run from line " + nextLine() + "." : "")));
+}
+function edited(then) {
+  misses = 0; typed = {}; inputs = [];
+  const guess = guessNames(); if (!names.length) names = guess;
+  askPython(then);
+}
+const nextLine = () => run && (run.steps[cur] ? run.steps[cur].line : run.error && run.error.line);
+function readCode() { document.querySelectorAll("#lines .code input").forEach((x, i) => { code[i] = x.value.replace(/\s+$/, ""); }); }
+function addLine(i) {
+  readCode();
+  const above = code[i], pad = above.match(/^ */)[0] + (/:\s*(#.*)?$/.test(above) && isCode(above) ? "    " : "");
+  keepUpTo(i + 2); code.splice(i + 1, 0, pad);
+  edited(() => { say("Type the new line " + (i + 2) + ", then press Enter."); });
+  const x = document.querySelector('[data-k="c' + (i + 1) + '"]'); x.focus(); x.setSelectionRange(pad.length, pad.length);
+}
+function removeLine(i) {
+  if (code.length < 2) return say("A program needs at least one line.", "no");
+  readCode(); keepUpTo(i + 1); code.splice(i, 1);
+  edited(() => say("Line removed. Continue from the highlighted line."));
+}
+
+/* ---------- Messages ---------- */
+function say(text, cls) { const m = $("msg"); m.className = cls || ""; m.textContent = text; }
+function showError() {
+  const e = run.error, m = $("msg"), n = e.line;
+  let head, py = "", hint;
+  if (e.kind === "syntax") { head = "Python cannot start: check line " + n; py = e.text; hint = HINTS[e.type] || HINTS.SyntaxError; }
+  else if (e.kind === "steps") { head = "This program is taking too many steps."; hint = "Check for a loop that never ends. Python stopped after " + prob.limit + " lines."; }
+  else if (e.kind === "package") { head = "This tool does not load " + e.text + "."; hint = "To use " + e.text + ", open Jupyter or PyCharm."; }
+  else if (e.kind === "stopped") { head = "You stopped the program."; hint = "Look for a line that takes a very long time or never ends, and edit it."; }
+  else if (e.kind === "other") { head = "This program could not run here."; hint = "Edit the code, or try it in Jupyter or PyCharm."; }
+  else { head = "Python stopped on line " + n; py = e.text; hint = HINTS[e.type] || "Read the last part of the message, then look at the line again."; }
+  m.className = "err"; m.textContent = "";
+  m.append(el("b", "", head)); if (py) m.append(el("code", "", py)); m.append(el("span", "", hint));
+  document.querySelectorAll("#lines .line[data-line]").forEach(r => { if (+r.dataset.line === n) { r.classList.remove("now"); r.classList.add("bad"); } });
+}
+function prompt() {
+  const s = run && run.steps[cur];
+  if (!s) return run && run.need ? "Line " + run.need.line + " uses input(). Type what the person at the keyboard would enter." : "Now check line " + (nextLine() || "") + ".";
+  if (s.kind === "out") return "Now type exactly what line " + s.line + " prints.";
+  if (s.kind === "none") return "Line " + s.line + " does not store or print anything. Press Check this line to continue.";
+  return "Now do line " + s.line + ".";
+}
+
+/* ---------- Drawing ---------- */
+const flat = s => s.replace(/\n/g, " ");
+function draw() {
+  drawing = true;
+  const act = document.activeElement, key = act && act.dataset ? act.dataset.k : null, sel = key && act.selectionStart, live = key && act.value;
+  const box = $("lines"); box.textContent = ""; box.style.setProperty("--n", Math.max(1, names.length));
+  const steps = run ? run.steps : [], step = steps[cur];
+  const nowLine = step ? step.line : !run ? (cur === 0 ? code.findIndex(isCode) + 1 : 0) : run.need ? run.need.line : run.error && cur >= steps.length ? run.error.line : 0;
+  const head = el("div", "line head"), hv = el("div", "vals");
+  names.forEach(n => hv.append(el("code", "", n))); head.append(el("span"), el("span", "", "Program"), hv); box.append(head);
+  const last = {}; for (let i = 0; i < cur && i < steps.length; i++) last[steps[i].line] = steps[i];
+  code.forEach((text, i) => {
+    const n = i + 1, row = el("div", "line" + (n === nowLine ? " now" : "")); row.dataset.line = n;
+    const wrap = el("div", "code"), x = el("input");
+    x.value = text; x.spellcheck = false; x.autocomplete = "off"; x.autocapitalize = "off"; x.maxLength = 200; x.dataset.k = "c" + i;
+    x.placeholder = "type a line of code"; x.setAttribute("aria-label", "Code on line " + n);
+    x.onblur = () => commit(i, x.value); x.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); x.blur(); } };
+    const btn = (t, label, f) => { const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-label", label + " line " + n); b.title = label; b.onmousedown = e => e.preventDefault(); b.onclick = f; return b; };
+    wrap.append(x, btn("+", "Add a line below", () => { if (!tooLong([...code, "x"])) addLine(i); }), btn("×", "Remove", () => removeLine(i)));
+    const vals = el("div", "vals");
+    if (n === nowLine && !watching && (step || !run)) fields(vals, step, n, text);
+    else if (last[n]) past(vals, last[n]);
+    row.append(el("span", "num", n), wrap, vals); box.append(row);
+  });
+  belt(steps);
+  const end = run && cur >= steps.length && !run.error && !run.need;
+  $("go").textContent = watching ? "Run next line" : "Check this line"; $("go").hidden = !!end;
+  $("back").hidden = !(watching && cur); $("show").hidden = !(!watching && $("auto").checked && misses > 1 && step);
+  $("dry").setAttribute("aria-pressed", !watching); $("watch").setAttribute("aria-pressed", watching);
+  const need = run && run.need && cur >= steps.length; $("ask").hidden = !need; $("go").hidden = !!end || !!need;
+  if (need) document.querySelector("#ask label").textContent = run.need.prompt || "input()";
+  if (key) { const again = document.querySelector('[data-k="' + CSS.escape(key) + '"]'); if (again) { if (key[0] === "c" && live !== undefined && document.activeElement !== again) again.value = live; again.focus({preventScroll: true}); try { again.setSelectionRange(sel, sel); } catch (e) {} } }
+  drawing = false;
+}
+function fields(vals, step, n, text) {
+  const out = step ? step.kind === "out" : /^\s*print\s*\(/.test(text);
+  if (step && step.kind === "none") { vals.className = "vals one"; vals.append(el("span", "quiet", "Nothing to fill in")); return; }
+  if (out) vals.className = "vals one";
+  (out ? [""] : names).forEach(v => {
+    const l = el("label"), x = el("input"); x.dataset.k = "f" + v; x.value = typed[v] || ""; x.autocomplete = "off"; x.autocapitalize = "off"; x.spellcheck = false;
+    x.setAttribute("aria-label", out ? "What line " + n + " prints" : v + " after line " + n); x.setAttribute("aria-describedby", "msg");
+    if (out) x.placeholder = "What does it print?";
+    x.oninput = () => { typed[v] = x.value; }; x.onkeydown = e => { if (e.key === "Enter") $("go").click(); };
+    l.append(el("span", "", v), x); vals.append(l);
+  });
+}
+function past(vals, s) {
+  if (s.kind === "none") return;
+  if (s.kind === "out") { vals.className = "vals one"; const c = el("code", "", flat(s.out)); c.title = s.out; vals.append(c); return; }
+  names.forEach(v => { const d = el("div", "cell"), c = el("code", "", s.vars[v] ? s.vars[v].r : ""); if (s.vars[v]) { c.title = s.vars[v].r; d.append(el("span", "", v)); } d.append(c); vals.append(d); });
+}
+function belt(steps) {
+  if (!run && cur) return;               // keep the belt as it is while Python reads an edit
+  const s = cur ? steps[cur - 1] : null, mem = s ? s.vars : {}, old = cur > 1 ? steps[cur - 2].vars : {}, bags = $("bags");
+  bags.textContent = "";
+  names.filter(v => mem[v]).forEach(v => {
+    const hit = s.changed.includes(v) || s.set.includes(v), r = mem[v].r, short = r.length > 11 ? r.slice(0, 10) + "…" : r;
+    const [bg, edge] = COLORS[names.indexOf(v) % 4], w = Math.max(44, Math.min(80, v.length * 6.7 + 10)), x = 48 - w / 2;
+    const d = el("div", "case" + (hit && !old[v] ? " arrive" : ""));
+    d.innerHTML = `<svg viewBox="0 0 96 90" role="img"><title></title><path d="M35 20V6h26v14" fill="none" stroke="${edge}" stroke-width="4.5" stroke-linejoin="round"/><rect x="5" y="18" width="86" height="62" rx="15" fill="${bg}" stroke="${hit ? "#e09a1f" : edge}" stroke-width="${hit ? 3.5 : 2}"/><path d="M14 44v24M82 44v24" stroke="${edge}" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="84" r="4.5" fill="#5b7488"/><circle cx="72" cy="84" r="4.5" fill="#5b7488"/><rect x="${x}" y="23" width="${w}" height="17" rx="8" fill="#fff" stroke="${edge}" stroke-width="1.5"/><text x="48" y="35.5" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="11" fill="#16161d"></text><text x="48" y="63" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="${short.length > 6 ? 10.5 : 15}" fill="#16161d"></text></svg>`;
+    const t = d.querySelectorAll("text"); t[0].textContent = v.length > 11 ? v.slice(0, 10) + "…" : v; t[1].textContent = short;
+    d.querySelector("title").textContent = v + " holds " + r + (hit && old[v] ? ", was " + old[v].r : "");
+    bags.append(d);
+  });
+  if (!bags.children.length) bags.append(el("span", "", "The belt is empty. No variables exist yet."));
+  $("when").textContent = "Computer memory" + (s ? " after line " + s.line : " before the program starts");
+}
+
+/* ---------- Checking an answer ---------- */
+const tidy = s => s.trim().replace(/\s+/g, " ");
+const same = s => s.replace(/\s+/g, "").replace(/'/g, '"');
+function right(answer, v) {
+  if (!v) return !answer;
+  if (v.t === "str") {
+    const quoted = /^(["']).*\1$/s.test(answer);
+    if (quoted) return answer.slice(1, -1) === v.s || answer === v.r;
+    return tidy(answer) === tidy(v.s) && !(v.s.trim() && !isNaN(v.s));   // "5" needs its quotes
+  }
+  if (v.t === "float") return /[.e]/i.test(answer) && Number(answer) === Number(v.r) || same(answer) === same(v.r);
+  return same(answer) === same(v.r);
+}
+function check(s) {
+  const fail = t => { misses++; draw(); say(t, "no"); };
+  if (s.kind === "none") return next(true);
+  if (s.kind === "out") {
+    const a = tidy(typed[""] || ""), want = tidy(flat(s.out));
+    if (a === want) return next(true);
+    if (!a) return say("Type what this line prints first.", "no");
+    if (a.replace(/["']/g, "") === want) return fail("print() shows text without its quotes.");
+    if (a.includes(",") && !want.includes(",")) return fail("The comma separates the arguments. What does print() put between them?");
+    return fail("Read the values from memory, in the order inside the parentheses.");
+  }
+  const ans = v => (typed[v] || "").trim();
+  if (names.every(v => !ans(v)) && Object.keys(s.vars).length) return say("Type a value first.", "no");
+  const wrong = names.find(v => !right(ans(v), s.vars[v]));
+  if (wrong === undefined) return next(true);
+  const v = s.vars[wrong], a = ans(wrong);
+  if (!v) return fail("Has any line created " + wrong + " yet? If not, leave it blank.");
+  if (!a) return say("Fill in " + wrong + ". It exists in memory after this line.", "no");
+  if (v.t === "str" && a === v.s) return fail("Right characters, but is " + wrong + " text or a number? Text has quotes around it.");
+  if ((v.t === "int" || v.t === "float") && a.replace(/["']/g, "") === v.r) return fail("Right amount, but is " + wrong + " text or a number? Only text has quotes.");
+  if ((v.t === "int" || v.t === "float") && Number(a) === Number(v.r)) return fail("Right amount, but is " + wrong + " an int or a float? A float shows a decimal point.");
+  if (s.set.includes(wrong) || s.changed.includes(wrong)) return fail("Work out the right side first, using the values in memory now.");
+  fail("Line " + s.line + " does not assign " + wrong + ". Does anything change it?");
+}
+function next(correct, told) {
+  const s = run.steps[cur]; cur++; misses = 0; typed = {}; draw();
+  const done = cur >= run.steps.length && !run.error && !run.need;
+  let t = correct ? "Correct." : "Line " + s.line + ": " + s.why;
+  if (done) t += " " + (run.goal === null ? "That was the last line." : run.goal ? prob.pass : prob.fail);
+  else if (!watching) t += " " + prompt();
+  say(t, correct ? "ok" : "");
+  if (run.need && cur >= run.steps.length) return $("given").focus();
+  if (!watching) { const f = document.querySelector('#lines [data-k^="f"]'); if (f) f.focus({preventScroll: true}); }
+}
+$("go").onclick = () => {
+  if (!run) return say(ready ? "One moment. Python is reading your program." : "Python is still getting ready. Try again in a few seconds.");
+  const e = run.error;
+  if (e && (e.kind !== "steps" && !run.steps.length || cur >= run.steps.length)) return showError();
+  const s = run.steps[cur]; if (!s) return;
+  watching ? next(false) : check(s);
+};
+$("show").onclick = () => { if (run && run.steps[cur]) next(false); };
+$("back").onclick = () => { if (cur) cur--; draw(); say(cur ? "Back to line " + run.steps[cur - 1].line + "." : "Back at the start."); };
+$("over").onclick = restart;
+$("orig").onclick = () => load(prob.id);
+$("ask").onsubmit = e => {
+  e.preventDefault(); inputs.push($("given").value); $("given").value = "";
+  askPython(() => { say(prompt()); if (watching) say("Press Run next line."); const f = document.querySelector('#lines [data-k^="f"]'); if (f) f.focus({preventScroll: true}); });
+};
+
+/* ---------- Menu, modes and links ---------- */
+$("dry").onclick = () => { watching = false; restart(); };
+$("watch").onclick = () => {
+  if (!$("auto").checked) return say("Auto-run is disabled. Try interpreting the program yourself first, then turn on Auto-run at the top right.");
+  watching = true; restart();
+};
+$("auto").onchange = () => {
+  if (!$("auto").checked && watching) { watching = false; restart(); } else draw();
+  say($("auto").checked ? "Auto-run is on. You can now press Watch it run." : "Auto-run is off. Dry run the program yourself.");
+};
+problems.forEach(p => {
+  let g = [...$("prob").children].find(x => x.label === p.unit);
+  if (!g) { g = el("optgroup"); g.label = p.unit; $("prob").append(g); }
+  const o = el("option", "", p.name + (p.from ? " (" + p.from + ")" : "")); o.value = p.id; g.append(o);
+});
+const fromLink = () => decodeURIComponent(location.hash.slice(1));
+$("prob").onchange = () => { history.replaceState(null, "", "#" + $("prob").value); load($("prob").value); };
+window.onhashchange = () => load(fromLink());
+load(fromLink());
+startPython();
+})();
+</script>
+</body>
+</html>
